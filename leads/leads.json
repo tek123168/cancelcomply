@@ -1,0 +1,9 @@
+[
+  {
+    "email": "test-lead@cancelcomply.local",
+    "source": "manual-curl-test",
+    "page": "/index.html",
+    "captured_at": "2026-08-17T18:35:00Z",
+    "host": "localhost:8123"
+  }
+]

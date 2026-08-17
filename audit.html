@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free FTC Compliance Audit — CancelComply</title>
+<meta name="description" content="Guided 5-minute compliance audit against the FTC Negative Option Rule (16 CFR Part 425). Get your readiness grade, section-by-section results, and a prioritized remediation pack.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav"><div class="container nav-inner">
+  <a class="brand" href="index.html">Cancel<span class="dot">Comply</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="pricing.html">Pricing</a>
+  </div>
+</div></nav>
+
+<main class="audit-wrap">
+  <div class="audit-head">
+    <h1>FTC Negative Option Rule — Compliance Audit</h1>
+    <p>28 questions, ~5 minutes. Answer honestly; every question maps to a section of 16 CFR Part 425 (the "click-to-cancel" rule). You'll get a grade, per-requirement results, and a prioritized fix list.</p>
+  </div>
+
+  <!-- EMAIL GATE (lead capture) -->
+  <section class="gate" id="gate">
+    <h2>Your free scorecard, to your inbox</h2>
+    <p>Enter your email to unlock the audit. We'll send your report. No spam — this is how the tool stays free.</p>
+    <form class="lead-form" id="gateForm" novalidate>
+      <input type="email" id="gateEmail" placeholder="you@company.com" required aria-label="Email address">
+      <button class="btn btn-primary" type="submit">Unlock the free audit →</button>
+    </form>
+    <div class="form-status" id="gateStatus"></div>
+    <div class="privacy-note">We will never sell your email. Unsubscribe anytime.</div>
+  </section>
+
+  <!-- AUDIT -->
+  <div id="audit" class="results-hide">
+    <div class="audit-progress">
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="progress-label" id="progressLabel">0 / 28 answered</div>
+    </div>
+    <div id="questions"></div>
+
+    <div class="audit-actions">
+      <button class="btn btn-primary" id="scoreBtn" disabled>Score my compliance →</button>
+      <button class="btn btn-ghost" id="resetBtn">Reset answers</button>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results results-hide" id="results">
+      <div class="grade-banner" id="gradeBanner">
+        <div class="grade-letter" id="gradeLetter">—</div>
+        <div class="grade-meta">
+          <h3 id="gradeLabel">Complete the audit to score</h3>
+          <p id="gradeSummary"></p>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat pass"><div class="n" id="statPass">0</div><div class="l">PASS</div></div>
+        <div class="stat rev"><div class="n" id="statRev">0</div><div class="l">NEEDS REVIEW</div></div>
+        <div class="stat fail"><div class="n" id="statFail">0</div><div class="l">FAIL</div></div>
+      </div>
+
+      <h2 style="font-size:22px;margin:26px 0 6px">Prioritized remediation pack</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:16px">Every FAIL / NEEDS REVIEW below comes with the why, a copy-paste fix, and the evidence to collect. Fix in this order.</p>
+      <div id="pack"></div>
+
+      <div class="card" style="margin-top:22px">
+        <h3>Export &amp; evidence</h3>
+        <p style="font-size:14px;color:var(--muted)">Generate a printable report (PDF via your browser's print dialog) with your grade, question-by-question results, and the full remediation pack. Keep it as your internal readiness record.</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="reportBtn">Open printable report (PDF via print)</button>
+          <button class="btn btn-ghost" id="retakeBtn">Retake audit</button>
+        </div>
+      </div>
+
+      <div class="disclaimer dark"><strong>Disclaimer:</strong> Informational compliance tooling, not legal advice. This audit is a self-assessment aid generated from the FTC Negative Option Rule text and does not create an attorney-client relationship. State laws may impose additional duties; items not verifiable in this build are marked "verify live before launch".</div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html">Cancel<span class="dot">Comply</span></a><br>
+        <span style="display:inline-block;margin-top:6px">Subscription-compliance audits for SMBs.</span><br>
+        <span class="pending-note">Deployment pending — no live URL yet.</span>
+      </div>
+      <div>
+        <strong style="color:var(--muted)">Product</strong><br>
+        <a href="index.html">Home</a><br>
+        <a href="pricing.html">Pricing</a>
+      </div>
+      <div>
+        <strong style="color:var(--muted)">Sources</strong><br>
+        <a href="https://www.govinfo.gov/content/pkg/FR-2024-11-15/pdf/2024-25534.pdf" target="_blank" rel="noopener">Rule text PDF</a><br>
+        <a href="https://www.federalregister.gov/documents/2024/11/15/2024-25534/negative-option-rule" target="_blank" rel="noopener">Federal Register</a>
+      </div>
+    </div>
+    <p style="margin-top:22px;font-size:12px">© 2026 CancelComply · Informational compliance tooling, not legal advice.</p>
+  </div>
+</footer>
+
+<script src="js/audit-data.js"></script>
+<script src="js/audit.js"></script>
+<script src="js/lead.js"></script>
+<script src="js/audit-ui.js"></script>
+</body>
+</html>
